@@ -4,7 +4,7 @@ import { ArrowLeft, CheckCircle, XCircle, CreditCard, Loader } from 'lucide-reac
 import axios from 'axios';
 
 interface Course {
-  id: string;
+  id: number;
   name: string;
   price: number;
   currency: string;
@@ -58,7 +58,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ course, onBack, clientSecret 
 
   const verifyPayment = async (paymentIntentId: string) => {
     try {
-      const response = await axios.get(`http://localhost:8084/api/payments/${paymentIntentId}`);
+      const response = await axios.get(`http://localhost:8080/api/payments/${paymentIntentId}`);
       const verificationData = response.data;
       
       if (verificationData.status === 'succeeded') {
