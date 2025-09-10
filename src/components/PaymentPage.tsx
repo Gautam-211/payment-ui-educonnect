@@ -5,10 +5,10 @@ import { CreditCard, Shield, Lock } from 'lucide-react';
 import PaymentForm from './PaymentForm';
 
 // Replace with your actual Stripe publishable key
-const stripePromise = loadStripe('pk_test_your_publishable_key_here');
+const stripePromise = loadStripe('pk_test_51QlcVoI7JSaXZxfqKpYk58nl59anQulA3mbjH4qFwXCEAPE41n3xxGgaBZc65CBJsevRXHCe9jCXPzjJmwgiIxGW00GzBTf0ex');
 
 interface CourseData {
-  id: string;
+  id: number;
   name: string;
   price: number;
   currency: string;
@@ -17,18 +17,18 @@ interface CourseData {
 
 interface PaymentPageProps {
   course?: CourseData;
-  studentId?: string;
+  studentId?: number;
 }
 
 const PaymentPage: React.FC<PaymentPageProps> = ({ 
   course = {
-    id: 'course-123',
-    name: 'Advanced React Development',
+    id: 20,
+    name: 'React Development',
     price: 99.99,
     currency: 'USD',
     description: 'Master React with advanced patterns and best practices'
   },
-  studentId = 'student-456'
+  studentId = 1
 }) => {
   const [clientSecret, setClientSecret] = useState<string>('');
   const [isCreatingPayment, setIsCreatingPayment] = useState(false);
@@ -39,16 +39,16 @@ const PaymentPage: React.FC<PaymentPageProps> = ({
     setError('');
     
     try {
-      const response = await fetch('http://localhost:8084/api/payments/create', {
+      const response = await fetch('http://localhost:8080/api/payments/intents', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          amount: Math.round(course.price * 100), // Convert to cents
-          currency: course.currency.toLowerCase(),
+          amount: Math.round(course.price), // Convert to cents
+          currency: course.currency,
           courseId: course.id,
-          studentId: studentId,
+          userId: studentId,
         }),
       });
 
